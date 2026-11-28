@@ -28,7 +28,7 @@ That is what I do.
 
 ### the audit by my lens
 
-A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. A sparring partner, the start of a good UX conversation. Version 0.1, improved by use.
+A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. A sparring partner, the start of a good UX conversation. A connector (MCP) for Grok, ChatGPT or Claude. Add it once, then say in your chat: use the UX lens.
 
 [Connect the lens](https://proofbridge.nl/mcp/)
 

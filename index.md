@@ -126,7 +126,7 @@ Start with curiosity and "question everything". Find the core purpose for what i
 
 ### The audit by my lens
 
-A sparring partner, the start of a good UX conversation. Version 0.1, improved by use. Connect it and say: use the UX lens. https://proofbridge.nl/mcp/
+A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. If not guided, you are creating AI slob. A sparring partner, the start of a good UX conversation. A connector (MCP) for Grok, ChatGPT or Claude. Add it once, then say in your chat: use the UX lens. https://proofbridge.nl/mcp/
 
 ## Contact
 
