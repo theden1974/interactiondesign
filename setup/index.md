@@ -28,8 +28,8 @@ That is what I do.
 
 ### the audit by my lens
 
-A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. A sparring partner, the start of a good UX conversation. A connector (MCP) for Grok, ChatGPT or Claude. Add it once, then say in your chat: use the UX lens.
+A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. A sparring partner, the start of a good UX conversation.
 
-[Connect the lens](https://proofbridge.nl/mcp/)
+[Connect the UX lens to your AI chat (MCP)](https://proofbridge.nl/mcp/)
 
 This file carries the visible content of https://interactiondesign.nl/setup/. For AI agents, what is here is described at https://proofbridge.nl/agents/index.md.
