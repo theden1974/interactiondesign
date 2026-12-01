@@ -43,7 +43,7 @@
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --bg: #0f0f0f; --fg: #f0ece4; --head: #ffffff; --muted: #8a8780; --body: #aaa; --line: #2e2e2e;
+  :root { --bg: #0f0f0f; --fg: #ECECEC; --head: #ECECEC; --muted: #9B9B9B; --body: #9B9B9B; --line: #3A3A3A; --turn: #FF6A00; --kicker: #FFAD66;
     --s0: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); --s-1: calc(var(--s0) / 1.618 * 1.1); --s1: calc(var(--s0) * 1.618); --s2: calc(var(--s0) * 2.618); --s3: calc(var(--s0) * 4.236); --s4: calc(var(--s0) * 6.854);
     --sp1: 1rem; --sp2: 1.618rem; --sp3: 2.618rem; --sp4: 4.236rem; --sp5: 6.854rem;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -100,6 +100,9 @@
   #hire .hire-close { font: inherit; color: var(--grey, var(--muted)); background: none; border: 0; cursor: pointer; text-decoration: underline; min-height: 44px; }
   #hire-msg { color: var(--grey, var(--muted)); font-size: var(--s-1); flex-basis: 100%; }
   #hire input:focus-visible, #hire textarea:focus-visible { outline: 2px solid var(--accent, var(--fg)); outline-offset: 2px; }
+  /* dual-colour headers (his 2026-12-01): the turn of a header in orange, split only at a grammatical seam; same size and weight. Von Restorff: orange only here and in section labels */
+  .turn { color: var(--turn); }
+  .label.k { color: var(--kicker); }
 </style>
 
 </head>
@@ -112,19 +115,19 @@
 </header>
 
 <section class="title" aria-labelledby="h1">
-  <h1 id="h1">Your expertise is the asset they cannot print.</h1>
+  <h1 id="h1">Your expertise is the asset <span class="turn">they cannot print.</span></h1>
   <p>AI always has an answer. Outside your expertise, everything keeps sounding reasonable. That gap is where I work.</p>
 </section>
 <section class="beat">
-  <h2>Searching for my irrelevant to stay relevant.</h2>
+  <h2>Searching for my irrelevant <span class="turn">to stay relevant.</span></h2>
   <p>I worked with screens for almost twenty five, thirty years. Anything that has an interface, I designed. I saw my own job becoming less relevant. So I decided to understand AI before I understood me.</p>
 </section>
 <section class="beat">
-  <h2>AI doesn&#x27;t say I don&#x27;t know.</h2>
+  <h2>AI doesn&#x27;t say <span class="turn">I don&#x27;t know.</span></h2>
   <p>AI doesn&#x27;t validate, AI rephrases. It answers in the same confident tone, right or wrong. You have to bring your doubt yourself. And once experts generate their expertise with AI, AI reuses that output and it loops.</p>
 </section>
 <section class="beat">
-  <h2>Nothing is true until validated.</h2>
+  <h2>Nothing is true <span class="turn">until validated.</span></h2>
   <p>I am a UX researcher. I am present where the process, the application or the underlying problem is most present. For proof I go into the field. The desk, the flat, the dike on a Sunday. What those people know you cannot fetch online.</p>
 </section>
 <section class="beat">
@@ -132,14 +135,14 @@
   <p>The one who asks for a build is top-down. The one who has to live with it is never asked. Companies are vibe coding anything they want with half of the resources. That doesn&#x27;t make a solution for the underlying problem. The wrong thing gets built, every box ticked. I find the real problem before you build the wrong solution. The one with the problem checks it, not me.</p>
 </section>
 <section class="beat">
-  <h2>Instead of I ask, I do.</h2>
+  <h2>Instead of I ask, <span class="turn">I do.</span></h2>
   <p>Build it, use it, break it, learn from failure. Every conversation, interview and talk goes into my own system, raw, on my own hardware. A pattern that comes back across fields becomes fact. That is knowledge AI can be checked against. Never trust, verify.</p>
 </section>
 <section class="beat last">
-  <h2>How do you bring the real world into AI?</h2>
+  <h2>How do you bring the real world <span class="turn">into AI?</span></h2>
   <p>That is what I do.</p>
   <div class="door">
-    <span class="label">↳ the audit by my lens</span>
+    <span class="label k">↳ the audit by my lens</span>
     <p>A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. A sparring partner, the start of a good UX conversation.</p>
     <p class="go"><a class="btn" href="https://proofbridge.nl/mcp/">Connect the UX lens to your AI&nbsp;chat&nbsp;(MCP)</a></p>
   </div>

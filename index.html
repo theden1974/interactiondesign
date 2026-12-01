@@ -36,7 +36,7 @@
 </script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root { --bg: #0f0f0f; --fg: #f0ece4; --head: #ffffff; --muted: #8a8780; --body: #aaa; --line: #2e2e2e;
+  :root { --bg: #0f0f0f; --fg: #ECECEC; --head: #ECECEC; --muted: #9B9B9B; --body: #9B9B9B; --line: #3A3A3A; --turn: #FF6A00; --kicker: #FFAD66;
     --s0: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); --s-1: calc(var(--s0) / 1.618 * 1.1); --s1: calc(var(--s0) * 1.618); --s2: calc(var(--s0) * 2.618); --s3: calc(var(--s0) * 4.236); --s4: calc(var(--s0) * 6.854);
     --sp1: 1rem; --sp2: 1.618rem; --sp3: 2.618rem; --sp4: 4.236rem; --sp5: 6.854rem;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
@@ -70,7 +70,7 @@
   .btn { font-family: var(--mono); font-size: var(--s-1); text-transform: uppercase; letter-spacing: 0.08em; background: var(--fg); color: var(--bg); border-radius: 2rem; padding: 0.7rem 1.3rem; text-decoration: none; }
   .door a { color: var(--fg); }
   .door .btn { color: var(--bg); }
-  .door .hook { font-size: calc(var(--s0) * 1.272); line-height: 1.4; color: #c9c5bd; max-width: 46ch; text-wrap: balance; margin-bottom: var(--sp1); }
+  .door .hook { font-size: calc(var(--s0) * 1.272); line-height: 1.4; color: #c6c6c6; max-width: 46ch; text-wrap: balance; margin-bottom: var(--sp1); }
   .door .ais { margin-top: var(--sp1); color: var(--muted); font-size: calc(var(--s0) / 1.272); max-width: 76ch; text-wrap: pretty; }
   .door .ais strong { font-weight: 500; color: var(--body); }
   .hire-open { font: inherit; color: var(--ink, var(--fg)); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.15em; min-height: 44px; }
@@ -90,6 +90,9 @@
   #hire .hire-close { font: inherit; color: var(--grey, var(--muted)); background: none; border: 0; cursor: pointer; text-decoration: underline; min-height: 44px; }
   #hire-msg { color: var(--grey, var(--muted)); font-size: var(--s-1); flex-basis: 100%; }
   #hire input:focus-visible, #hire textarea:focus-visible { outline: 2px solid var(--accent, var(--fg)); outline-offset: 2px; }
+  /* dual-colour headers (his 2026-12-01): the turn of a header in orange, split only at a grammatical seam; same size and weight. Von Restorff: orange only here and in section labels */
+  .turn { color: var(--turn); }
+  .label.k { color: var(--kicker); }
 </style>
 </head>
 <body>
@@ -101,12 +104,12 @@
 </header>
 
 <section class="intro" aria-labelledby="h1">
-  <h1 id="h1">I find the real problem before you build the wrong solution.</h1>
+  <h1 id="h1">I find the real problem <span class="turn">before you build the wrong solution.</span></h1>
 </section>
 
 <section class="slide" id="observation">
-  <span class="label" id="move">↳ only an expert can audit it</span>
-  <h2 id="headline">DO YOU TRUST AI AS MUCH AS YOUR LAWYER?</h2>
+  <span class="label k" id="move">↳ only an expert can audit it</span>
+  <h2 id="headline">DO YOU TRUST AI <span class="turn">AS MUCH AS YOUR LAWYER?</span></h2>
   <p id="sub">An architect lets AI summarise a 60-page legal document, then checks it against the paragraphs it points at. They are off. He is not a lawyer, he was curious, and a flaw this obvious gets caught. A smaller flaw looks good enough. Good enough never stands before court.</p>
   <div class="meta">
     <span class="label" id="source">Source: Legal, architecture</span>
@@ -119,10 +122,10 @@
 </section>
 
 <section class="outro" aria-label="The lens">
-  <span class="label">↳ the road</span>
+  <span class="label k">↳ the road</span>
   <p class="road">Start with curiosity and “question everything”. Find the core purpose for what is asked. Then understand what value is brought. Anyone can now put a question or a piece of work through that lens, in their own AI.</p>
   <div class="door">
-    <span class="label">↳ the audit by my lens</span>
+    <span class="label k">↳ the audit by my lens</span>
     <p class="hook">A business plan, a framework, a website, a startup plan: put it through the UX lens before you build on it. If not guided, you are creating AI slob.</p>
     <p>A sparring partner, the start of a good UX conversation.</p>
     <p class="go"><a class="btn" href="https://proofbridge.nl/mcp/?from=interactiondesign">Connect the UX lens to your AI&nbsp;chat&nbsp;(MCP)</a></p>
@@ -257,11 +260,33 @@
     "move": "not your keys"
   }
 ];
+  // the turn of a headline in orange: after the first sentence when there are two; else at the seam named here; else after the last comma; else none
+  const SEAM = {
+    "DO YOU TRUST AI AS MUCH AS YOUR LAWYER?": "AS MUCH AS",
+    "THEY ALREADY DECIDED THEY NEEDED AN APP.": "THEY NEEDED",
+    "HOW DO YOU KNOW IF YOUR AI MODELS ARE BASED ON THE RIGHT DATA?": "IF YOUR AI",
+    "AI CAN'T TELL TIME FROM A CLOCK WITHOUT NUMBERS.": "FROM A CLOCK",
+    "CUT 30% OF THE WORKFORCE WITH AI?": "WITH AI",
+    "AI DOESN'T ASK WHAT IT IS MISSING.": "WHAT IT IS",
+    "FRESH FROM SCHOOL IS NOT EXPERIENCE.": "IS NOT",
+    "THE ROUGH DIAMONDS ARE ALREADY IN THE ORGANISATION.": "ARE ALREADY",
+    "PROCUREMENT BUYS THE SOLUTION THAT SOUNDS REASONABLE ENOUGH.": "THAT SOUNDS"
+  };
+  function paint(el, h) {
+    let k = -1; const dot = h.indexOf('. ');
+    if (dot > 0 && dot < h.length - 2) k = dot + 2;
+    else if (SEAM[h]) k = h.indexOf(SEAM[h]);
+    else { const c = h.lastIndexOf(', '); if (c > 0) k = c + 2; }
+    el.textContent = '';
+    if (k <= 0) { el.textContent = h; return; }
+    const t = document.createElement('span'); t.className = 'turn'; t.textContent = h.slice(k);
+    el.append(h.slice(0, k), t);
+  }
   let i = Math.floor(Math.random() * slides.length);
   function show(n) {
     i = (n + slides.length) % slides.length; const s = slides[i];
     document.getElementById('move').textContent = "↳ " + s.move;
-    document.getElementById('headline').textContent = s.headline;
+    paint(document.getElementById('headline'), s.headline);
     document.getElementById('sub').textContent = s.sub;
     document.getElementById('source').textContent = "Source: " + s.source;
     document.getElementById('count').textContent = (i + 1) + " / " + slides.length;
