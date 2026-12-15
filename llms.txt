@@ -9,7 +9,7 @@
 - [The same as JSON](https://proofbridge.nl/offer.json)
 
 ## What this site holds
-- [Observations](https://interactiondesign.nl/index.md): nineteen cases where AI output, plans or data and the field part ways, each with its source.
+- [Observations](https://interactiondesign.nl/index.md): twenty-three cases where AI output, plans or data and the field part ways, each with its source.
 - [How I work](https://interactiondesign.nl/setup/index.md): why, the gap, how I work, the door to the UX lens.
 
 ## Contact

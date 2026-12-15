@@ -4,8 +4,8 @@ import json, sys, os
 K = json.load(open(sys.argv[1], encoding='utf-8'))
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import re
-N = len(re.findall(r'"headline": ', open(os.path.join(OUT, 'index.html'), encoding='utf-8').read()))
-COUNT = {12: 'twelve', 19: 'nineteen'}.get(N, str(N))
+sys.path.insert(0, os.path.join(OUT, 'src')); from observations import words   # the count comes from his published lines (2026-12-15)
+COUNT = words(len(json.load(open(os.path.join(OUT, 'src', 'observations.json'), encoding='utf-8'))))
 fmt = lambda n: f"{n:,}".replace(',', ' ')
 TT = {t['tier']: t for t in K['tiers']}; T1, T2 = TT[1], TT[2]
 txt = f"""# interactiondesign.nl · Dennis Jansen

@@ -6,6 +6,8 @@ This file carries the visible content of https://interactiondesign.nl/ for AI ag
 
 ## Observations
 
+Every visit shows twenty of these twenty-three, picked at random, with arrows through them; a reload picks again.
+
 ### 1. DO YOU TRUST AI AS MUCH AS YOUR LAWYER?
 
 An architect lets AI summarise a 60-page legal document, then checks it against the paragraphs it points at. They are off. He is not a lawyer, he was curious, and a flaw this obvious gets caught. A smaller flaw looks good enough. Good enough never stands before court.
@@ -119,6 +121,30 @@ Source: Government, a conversation. Move: what was underneath
 Every AI model wants you locked in, and the old system and the new AI environment are not that different. So my setup runs on my own hardware, own keys. Raw first, the story in its purest form, with all its nuances. Never trust, verify, not the system and not my own judgement either. Value has to stand on itself.
 
 Source: My own system. Move: not your keys
+
+### 20. EVERY POSTER LOOKS POLISHED. IS IT EXPERIENCE OR AI TRAINED THEORY?
+
+A conference on AI and data, a presentation with a framework and a video behind it. It looked finished, and it looked like every other one. AI slob makes the polished poster, the same design for everything. What was it for? Nobody said. Subject matter is now more important than ever. Is what is presented hands-on experience, or AI trained theory presented as knowledge?
+
+Source: Conference, AI and data. Move: one sign, read as the whole
+
+### 21. AT LEAST WE TRIED. THE MOST FOOLISH REASONING THERE IS.
+
+Energy policy, offshore wind, and the manager's reflex that doing anything beats doing nothing. At least we tried. It is the most foolish reasoning there is. What is a decision for? Waiting to see what happens is also an option, and nobody puts it on the table. The reflex throws away what was learned the hard way.
+
+Source: Energy policy, management. Move: the common wisdom does not hold
+
+### 22. NOBODY MEASURED THE VALUE. SO ASKING TOO MUCH WAS EASY.
+
+A documentary about fraud in public works. How was it possible at all? The value delivered was never measured. The policy dependencies were well understood, so asking for far more money than needed was easy. What was the budget for? Nobody could say it in value. Where value is not measured, the money has no counterweight.
+
+Source: Public works, fraud. Move: what made it possible
+
+### 23. MANY PEOPLE RECOGNISE THE PROBLEM. THE QUICK FIX IS NOT THE ANSWER.
+
+A post online offers a ready made solution for AI agents that lose their memory. Click, implement into your own setup, instant memory. Many people have the problem and are frustrated about it. That does not mean there is a click and implement solution. The promise sounds right. It is all about execution: measuring the outcome, measuring success and failures.
+
+Source: AI agents, memory. Move: how far it reaches
 
 ## The road
 

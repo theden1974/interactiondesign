@@ -312,3 +312,9 @@ contact_v2:
 ## 2026-10-20 23:07 Lisbon — hygiene
 - The April contact rule above (dennis@ visible, info@ machine) is superseded by contact_v2: info@ everywhere. The old lines stay as history.
 - Local disk paths replaced by <local workspace>.
+
+refinement_2026-12-15_observation_pool:
+  changes: one_page_no_scroll ("One random slide per visit"), refinement_2026-10-20_slide_navigation ("n / 13")
+  decision: his 2026-12-15 21:35 "There needs to be 20 visible but there can be unlimited input. so the visible is randomised every time." Every visit picks 20 at random from all his published lines; the arrows and the counter go through those 20 ("n / 20", fewer while the pool is smaller). index.md carries the whole pool and says that a visit shows a random 20 of it; llms.txt states the count. Over reloads a person reaches every line an agent reads.
+  source_of_the_lines: his collection on his disk (capture-inbox/ONELINERS/published-lines.json): the 19 of 2026-10-30 and every line he publishes on the one-liners workbench. src/observations.json is its public part; src/observations.py writes the list, the first slide and the counter in index.html, index.md and llms.txt. His headline (in two parts, the second in orange), text and source go out word for word; the move under each line is the plain wording of its pattern.
+  status: implemented

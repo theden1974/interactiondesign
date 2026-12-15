@@ -117,7 +117,7 @@
     <span class="label" id="source">Source: Legal, architecture</span>
     <div class="ctrl">
       <button class="nav" id="prev" aria-label="Previous observation">&larr;</button>
-      <span class="label" id="count">1 / 19</span>
+      <span class="label" id="count">1 / 20</span>
       <button class="nav" id="next" aria-label="Next observation">&rarr;</button>
     </div>
   </div>
@@ -148,150 +148,186 @@
 <script>
   const slides = [
   {
-    "headline": "DO YOU TRUST AI AS MUCH AS YOUR LAWYER?",
+    "h1": "DO YOU TRUST AI",
+    "h2": "AS MUCH AS YOUR LAWYER?",
     "sub": "An architect lets AI summarise a 60-page legal document, then checks it against the paragraphs it points at. They are off. He is not a lawyer, he was curious, and a flaw this obvious gets caught. A smaller flaw looks good enough. Good enough never stands before court.",
     "source": "Legal, architecture",
     "move": "only an expert can audit it"
   },
   {
-    "headline": "THE TEACHER LET AI BUILD THE EXAM. EVERY STUDENT FAILED.",
+    "h1": "THE TEACHER LET AI BUILD THE EXAM.",
+    "h2": "EVERY STUDENT FAILED.",
     "sub": "A teacher lets AI write the lessons and then the exam. Every student fails, and AI can't mark the exam. What is a teacher for? Teaching a child the material, building knowledge the child carries for life, from the heart, authentic. The expert was in the room the whole time, unused.",
     "source": "Education",
     "move": "the expertise was there, unused"
   },
   {
-    "headline": "THE WHOLE DEPARTMENT. USELESS DURING THE FLOOD.",
+    "h1": "THE WHOLE DEPARTMENT.",
+    "h2": "USELESS DURING THE FLOOD.",
     "sub": "A water authority where work needs a permit, systems are filled, everything is in place. What is a water authority for? Rivers, ditches, dikes, the risk of a flood. Instead the data is collected, the system is pleased, the policies are implemented, the politicians get reports. It papers over the cracks, and it creates money, not value.",
     "source": "Government, water authority",
     "move": "what was underneath"
   },
   {
-    "headline": "THEY ALREADY DECIDED THEY NEEDED AN APP.",
+    "h1": "THEY ALREADY DECIDED",
+    "h2": "THEY NEEDED AN APP.",
     "sub": "Funding to get the long-term unemployed working in elderly care, and the app was decided before anyone asked. I interviewed both, in the flats in Delft. The elderly were not good at apps and wanted to stay self-sufficient. The money had its checkmark, the need did not. So the employee became a care concierge, doing chores the elderly find difficult.",
     "source": "Elderly care, field research",
     "move": "what was underneath"
   },
   {
-    "headline": "HOW DO YOU KNOW IF YOUR AI MODELS ARE BASED ON THE RIGHT DATA?",
+    "h1": "HOW DO YOU KNOW",
+    "h2": "IF YOUR AI MODELS ARE BASED ON THE RIGHT DATA?",
     "sub": "A spreadsheet of dietitian formulas had to become simpler app screens, and the screens were well received. Then one question. What does the data underneath represent? The patient, weighed by the doctor, the nurse, at home, in different files, in notes that vary in consistency or availability. Put the patient at the centre and data integrity is the open question.",
     "source": "Healthcare, field research",
     "move": "validated for its purpose"
   },
   {
-    "headline": "2.5X FASTER CPU. NORMAL PEOPLE WON'T SEE IT.",
+    "h1": "2.5X FASTER CPU.",
+    "h2": "NORMAL PEOPLE WON'T SEE IT.",
     "sub": "A new laptop, 2.5x faster CPU, and normal people won't see it in their use. The feature is there for the company selling the hardware. Apple said a laptop screen should not be touched, then put touch on the MacBook Pro anyway. One question for any feature, and for anything AI generates. Will it be missed when it is gone?",
     "source": "Technology, AI",
     "move": "validated for its purpose"
   },
   {
-    "headline": "SOMETHING GOES WRONG. AI CONFIRMS IT WAS EXACTLY THE INTENTION.",
+    "h1": "SOMETHING GOES WRONG.",
+    "h2": "AI CONFIRMS IT WAS EXACTLY THE INTENTION.",
     "sub": "Something goes wrong and AI says how nice that this was recognised, this was exactly the intention. It answers every question and never questions the question. It never says a mistake was made, or that the information is not complete. The question is not whether AI can generate something. Can it create value for the question asked?",
     "source": "Government",
     "move": "only an expert can audit it"
   },
   {
-    "headline": "AI CAN'T TELL TIME FROM A CLOCK WITHOUT NUMBERS.",
+    "h1": "AI CAN'T TELL TIME",
+    "h2": "FROM A CLOCK WITHOUT NUMBERS.",
     "sub": "Show AI a clock without numbers and it can't tell the time. It learned from thousands of clock pictures, most showing the same time because that looks best. Eighty percent one view, the other twenty never taken along. Theory written by people for people, read by a machine from one side. We need curiosity back, from AI and from us.",
     "source": "AI training data",
     "move": "validated for its purpose"
   },
   {
-    "headline": "AI IS NOW THE DEVELOPER AND THE MANAGER. STILL NOT USER DRIVEN.",
+    "h1": "AI IS NOW THE DEVELOPER AND THE MANAGER.",
+    "h2": "STILL NOT USER DRIVEN.",
     "sub": "Most companies sit at level one or two of UX maturity, decisions top down, by policy, by checklist. The output pleases the group that set the direction. AI fits in there, reasonable output for someone without field knowledge who figures it is good enough. Then it meets the field. The senior with years in that field catches the faults.",
     "source": "AI, product development",
     "move": "what was underneath"
   },
   {
-    "headline": "A DATA ERROR LIVED FOR A HUNDRED YEARS. THE STORY ABOUT IT IS ALSO WRONG.",
+    "h1": "A DATA ERROR LIVED FOR A HUNDRED YEARS.",
+    "h2": "THE STORY ABOUT IT IS ALSO WRONG.",
     "sub": "Spinach was thought to have ten times more iron than it has, a data error that lived a hundred years. I told that story on stage, and the story is also wrong. There was no decimal point error, it was repeated for fifty years because it sounded reasonable. Nothing can be taken for granted. That is how AI works.",
     "source": "Nutrition, my talk of 2026-09-26",
     "move": "catch against myself"
   },
   {
-    "headline": "THE CAUSE OF ULCERS WAS PROVEN IN 1984. PHARMA KEPT SELLING ANTACIDS.",
+    "h1": "THE CAUSE OF ULCERS WAS PROVEN IN 1984.",
+    "h2": "PHARMA KEPT SELLING ANTACIDS.",
     "sub": "In 1984 the cause of ulcers is proven, the cure is antibiotics, and pharma keeps selling antacids. Expertise has borders. Inside the border A plus B is C and you never look back, outside it years of antacids pile up. A business built on symptoms does not look for the cause. Are all ulcers bacterial, or a segment of them?",
     "source": "Medicine, a story I point at",
     "move": "the correction never travelled"
   },
   {
-    "headline": "BEST IN THE WORLD. $52 IN 43 MINUTES.",
+    "h1": "BEST IN THE WORLD.",
+    "h2": "$52 IN 43 MINUTES.",
     "sub": "Joshua Bell plays a metro station, same talent, same Stradivarius that sells out concert halls at 100 dollars a ticket. He earns 52 dollars in 43 minutes. That says something about the public, not the talent. Your expertise works the same way, the department, the company, the colleague decides its worth. With AI, value will stand on its own.",
     "source": "Music, a story I point at",
     "move": "same song, another venue"
   },
   {
-    "headline": "CUT 30% OF THE WORKFORCE WITH AI?",
+    "h1": "CUT 30% OF THE WORKFORCE",
+    "h2": "WITH AI?",
     "sub": "An IT manager at Spar, old legacy systems, patches on patches, a big team keeping them alive. Higher management asks him to cut the workforce by 30% with AI. Simple question, wrong question. First you prove how inefficient the legacy is. Then you choose, cut staff or build a system that needs less staff.",
     "source": "Retail, summit conversation",
     "move": "what was underneath"
   },
   {
-    "headline": "THE CLIENT IS HAPPY. THE PRODUCT IS NOT USED.",
+    "h1": "THE CLIENT IS HAPPY.",
+    "h2": "THE PRODUCT IS NOT USED.",
     "sub": "The client is happy, the product is shit and nobody uses it. How does that happen? Most companies run on a money model, and a product with money or power as its driver is good at one thing. It creates money. Value is what a product brings to the world, and follow the money finds urgency, not prosperity.",
     "source": "Product development, reading a Rick Rubin interview",
     "move": "what was underneath"
   },
   {
-    "headline": "AI DOESN'T ASK WHAT IT IS MISSING.",
+    "h1": "AI DOESN'T ASK",
+    "h2": "WHAT IT IS MISSING.",
     "sub": "Ask AI anything, any way you like, and it generates. It never asks what it is missing, because it does not know what it does not know. Tell it what was missing and you get an apology, and the hole stays. Who can judge the output on its value? Someone who knows the why, and that annoys me a lot.",
     "source": "AI output",
     "move": "only an expert can audit it"
   },
   {
-    "headline": "FRESH FROM SCHOOL IS NOT EXPERIENCE.",
+    "h1": "FRESH FROM SCHOOL",
+    "h2": "IS NOT EXPERIENCE.",
     "sub": "A wooden house builder with years of hands-on work talks about his subject, and you trust him to build your house. Fresh from school is theory, one sided, from the book, with teacher sauce. A time capsule, printed once, never improved. Study books are everywhere, knowledge from doing is scarce. Validated, proof of fact, tied to the real world.",
     "source": "Expertise, a conversation",
     "move": "only an expert can audit it"
   },
   {
-    "headline": "THE ROUGH DIAMONDS ARE ALREADY IN THE ORGANISATION.",
+    "h1": "THE ROUGH DIAMONDS",
+    "h2": "ARE ALREADY IN THE ORGANISATION.",
     "sub": "In a water authority a few people spoke my language, curious, open minded, independent. Every big organisation has them, Hema, Nationale Nederlanden, the water authorities. The hierarchy and the people management work against them, so they can make the difference and lack the tools. Give the rough diamonds the tools. Within their own expertise they teach their fellow experts.",
     "source": "Government, insurance",
     "move": "the expertise was there, unused"
   },
   {
-    "headline": "PROCUREMENT BUYS THE SOLUTION THAT SOUNDS REASONABLE ENOUGH.",
+    "h1": "PROCUREMENT BUYS THE SOLUTION",
+    "h2": "THAT SOUNDS REASONABLE ENOUGH.",
     "sub": "A public tender, procurement leads, and the project description is written by policy. The supplier sells a solution that sounds reasonable enough to buy. The underlying problem is too hard to grasp, so nobody touches it. The conditions of the solution are met, the output looks reasonable, the checkmarks are ticked. The agency sends an invoice, done.",
     "source": "Government, a conversation",
     "move": "what was underneath"
   },
   {
-    "headline": "NOT YOUR KEYS, NOT YOUR REASONING, NOT YOUR KNOWLEDGE.",
+    "h1": "NOT YOUR KEYS, NOT YOUR REASONING,",
+    "h2": "NOT YOUR KNOWLEDGE.",
     "sub": "Every AI model wants you locked in, and the old system and the new AI environment are not that different. So my setup runs on my own hardware, own keys. Raw first, the story in its purest form, with all its nuances. Never trust, verify, not the system and not my own judgement either. Value has to stand on itself.",
     "source": "My own system",
     "move": "not your keys"
+  },
+  {
+    "h1": "EVERY POSTER LOOKS POLISHED.",
+    "h2": "IS IT EXPERIENCE OR AI TRAINED THEORY?",
+    "sub": "A conference on AI and data, a presentation with a framework and a video behind it. It looked finished, and it looked like every other one. AI slob makes the polished poster, the same design for everything. What was it for? Nobody said. Subject matter is now more important than ever. Is what is presented hands-on experience, or AI trained theory presented as knowledge?",
+    "source": "Conference, AI and data",
+    "move": "one sign, read as the whole"
+  },
+  {
+    "h1": "AT LEAST WE TRIED.",
+    "h2": "THE MOST FOOLISH REASONING THERE IS.",
+    "sub": "Energy policy, offshore wind, and the manager's reflex that doing anything beats doing nothing. At least we tried. It is the most foolish reasoning there is. What is a decision for? Waiting to see what happens is also an option, and nobody puts it on the table. The reflex throws away what was learned the hard way.",
+    "source": "Energy policy, management",
+    "move": "the common wisdom does not hold"
+  },
+  {
+    "h1": "NOBODY MEASURED THE VALUE.",
+    "h2": "SO ASKING TOO MUCH WAS EASY.",
+    "sub": "A documentary about fraud in public works. How was it possible at all? The value delivered was never measured. The policy dependencies were well understood, so asking for far more money than needed was easy. What was the budget for? Nobody could say it in value. Where value is not measured, the money has no counterweight.",
+    "source": "Public works, fraud",
+    "move": "what made it possible"
+  },
+  {
+    "h1": "MANY PEOPLE RECOGNISE THE PROBLEM.",
+    "h2": "THE QUICK FIX IS NOT THE ANSWER.",
+    "sub": "A post online offers a ready made solution for AI agents that lose their memory. Click, implement into your own setup, instant memory. Many people have the problem and are frustrated about it. That does not mean there is a click and implement solution. The promise sounds right. It is all about execution: measuring the outcome, measuring success and failures.",
+    "source": "AI agents, memory",
+    "move": "how far it reaches"
   }
 ];
-  // the turn of a headline in orange: after the first sentence when there are two; else at the seam named here; else after the last comma; else none
-  const SEAM = {
-    "DO YOU TRUST AI AS MUCH AS YOUR LAWYER?": "AS MUCH AS",
-    "THEY ALREADY DECIDED THEY NEEDED AN APP.": "THEY NEEDED",
-    "HOW DO YOU KNOW IF YOUR AI MODELS ARE BASED ON THE RIGHT DATA?": "IF YOUR AI",
-    "AI CAN'T TELL TIME FROM A CLOCK WITHOUT NUMBERS.": "FROM A CLOCK",
-    "CUT 30% OF THE WORKFORCE WITH AI?": "WITH AI",
-    "AI DOESN'T ASK WHAT IT IS MISSING.": "WHAT IT IS",
-    "FRESH FROM SCHOOL IS NOT EXPERIENCE.": "IS NOT",
-    "THE ROUGH DIAMONDS ARE ALREADY IN THE ORGANISATION.": "ARE ALREADY",
-    "PROCUREMENT BUYS THE SOLUTION THAT SOUNDS REASONABLE ENOUGH.": "THAT SOUNDS"
-  };
-  function paint(el, h) {
-    let k = -1; const dot = h.indexOf('. ');
-    if (dot > 0 && dot < h.length - 2) k = dot + 2;
-    else if (SEAM[h]) k = h.indexOf(SEAM[h]);
-    else { const c = h.lastIndexOf(', '); if (c > 0) k = c + 2; }
+  // his 2026-12-15: 20 visible, an unlimited pool; every visit picks a new random 20, the arrows go through those
+  const SHOW = 20, deck = slides.slice();
+  for (let k = deck.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [deck[k], deck[j]] = [deck[j], deck[k]]; }
+  deck.length = Math.min(SHOW, deck.length);
+  // the turn of a headline in orange: his second part (h2)
+  function paint(el, s) {
     el.textContent = '';
-    if (k <= 0) { el.textContent = h; return; }
-    const t = document.createElement('span'); t.className = 'turn'; t.textContent = h.slice(k);
-    el.append(h.slice(0, k), t);
+    if (!s.h2) { el.textContent = s.h1; return; }
+    const t = document.createElement('span'); t.className = 'turn'; t.textContent = s.h2;
+    el.append(s.h1 + ' ', t);
   }
-  let i = Math.floor(Math.random() * slides.length);
+  let i = 0;
   function show(n) {
-    i = (n + slides.length) % slides.length; const s = slides[i];
+    i = (n + deck.length) % deck.length; const s = deck[i];
     document.getElementById('move').textContent = "↳ " + s.move;
-    paint(document.getElementById('headline'), s.headline);
+    paint(document.getElementById('headline'), s);
     document.getElementById('sub').textContent = s.sub;
     document.getElementById('source').textContent = "Source: " + s.source;
-    document.getElementById('count').textContent = (i + 1) + " / " + slides.length;
+    document.getElementById('count').textContent = (i + 1) + " / " + deck.length;
   }
   document.getElementById('next').addEventListener('click', e => { e.stopPropagation(); show(i + 1); });
   document.getElementById('prev').addEventListener('click', e => { e.stopPropagation(); show(i - 1); });
