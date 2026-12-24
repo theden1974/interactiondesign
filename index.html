@@ -95,6 +95,12 @@
   .label.k { color: var(--kicker); }
   /* one font family and the logo (his 2026-12-02): Libre Franklin throughout; the logo in Libre Franklin Black Italic, lowercase, white on the orange bar */
   .bar a.logo, a.logo { display: inline-block; background: #FF6A00; color: #fff; font: italic 900 1.3rem/1 "Libre Franklin", system-ui, sans-serif; letter-spacing: -0.02em; padding: .28em .55em .38em; text-decoration: none; white-space: nowrap; text-transform: none; margin: 0; }
+  /* speed reader on the observation block (his 2026-12-24 22:25): each word flashes at one reading point right of its row, one letter marked, then flies left into its place. Own code, after the idea of Codrops' "Speed Reader" (MIT). No library. Off when motion is reduced. */
+  html { overflow-x: clip; }
+  .sr .w { display: inline-block; opacity: 0; will-change: transform; } .sr .w.in { opacity: 1; }
+  .sr .w .mk { color: var(--turn); transition: color .3s ease-out; } .sr .turn .w .mk { color: var(--fg); }
+  .sr .w.in .mk { color: inherit; }
+  .sr-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -320,12 +326,82 @@
     const t = document.createElement('span'); t.className = 'turn'; t.textContent = s.h2;
     el.append(s.h1 + ' ', t);
   }
+  // ---- speed reader: the oneliner and its text (only this block) ----
+  const SR = (() => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const LETTER = /[\p{L}\p{N}]/u;
+    const markAt = n => (n < 2 ? 0 : n < 6 ? 1 : n < 10 ? 2 : n < 14 ? 3 : 4);
+    const PACE = { small: { size: 20, hold: 0.06, letter: 0.014, fly: 0.4 }, big: { size: 80, hold: 0.15, letter: 0.033, fly: 0.5 }, line: 0.3, gap: 1 };
+    let run = 0, anims = [];
+    // wraps every word of el in a span, one letter of it marked; a hidden copy keeps the sentence whole for screen readers
+    function split(el) {
+      const full = el.textContent, words = [];
+      const walk = node => {
+        [...node.childNodes].forEach(c => {
+          if (c.nodeType === 1) return walk(c);
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.append(' ');
+            const w = document.createElement('span'); w.className = 'w';
+            const chars = [...part], idx = chars.map((ch, k) => (LETTER.test(ch) ? k : -1)).filter(k => k >= 0);
+            const counted = idx.length ? idx : chars.map((_, k) => k), m = counted[markAt(counted.length)];
+            const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = chars[m];
+            w.append(chars.slice(0, m).join(''), mk, chars.slice(m + 1).join(''));
+            frag.append(w); words.push({ el: w, mk, letters: counted.length });
+          });
+          c.replaceWith(frag);
+        });
+      };
+      walk(el);
+      const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true'); vis.append(...el.childNodes);
+      const sr = document.createElement('span'); sr.className = 'sr-text'; sr.textContent = full;
+      el.append(sr, vis); el.classList.add('sr');
+      return words;
+    }
+    // plays one element from time t0 (seconds); returns when its last word has left the reading point
+    function play(el, t0, id) {
+      const words = split(el), em = parseFloat(getComputedStyle(el).fontSize);
+      const box = el.getBoundingClientRect(), tops = [];
+      const P = words.map(w => { const r = w.el.getBoundingClientRect(), m = w.mk.getBoundingClientRect(); return { top: Math.round(r.top), right: r.right, mark: m.left + m.width / 2 }; });
+      P.forEach(p => { if (!tops.includes(p.top)) tops.push(p.top); });
+      const edge = document.documentElement.clientWidth - Math.min(box.left, em);
+      const reach = Math.max(...P.map(p => p.right - p.mark));
+      const point = Math.min(Math.max(...P.map(p => p.right)) + PACE.gap * em, edge - reach);
+      const k = Math.min(1, Math.max(0, (em - PACE.small.size) / (PACE.big.size - PACE.small.size)));
+      const pace = key => PACE.small[key] + (PACE.big[key] - PACE.small[key]) * k;
+      const hold = pace('hold'), letter = pace('letter'), fly = pace('fly');
+      let line = -1, time = 0, end = 0;
+      words.forEach((w, n) => {
+        const ln = tops.indexOf(P[n].top);
+        if (ln !== line) { line = ln; time = ln * PACE.line; }
+        const stay = hold + w.letters * letter, off = point - P[n].mark, total = stay + fly;
+        const a = w.el.animate([
+          { transform: `translateX(${off}px)`, opacity: 1, offset: 0 },
+          { transform: `translateX(${off}px)`, opacity: 1, offset: stay / total, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+          { transform: 'translateX(0)', opacity: 1, offset: 1 }], { duration: total * 1000, delay: (t0 + time) * 1000, fill: 'forwards' });
+        a.onfinish = () => { if (id === run) { w.el.classList.add('in'); a.cancel(); } };
+        anims.push(a); time += stay; end = Math.max(end, time);
+      });
+      return t0 + end;
+    }
+    return function (els) {
+      run++; anims.forEach(a => a.cancel()); anims = [];
+      if (still.matches || !('animate' in Element.prototype)) return;
+      const id = run; let t = 0;
+      els.forEach(el => { t = play(el, t, id); });
+    };
+  })();
+  let fontsIn = false; const startSR = () => { if (!fontsIn) { fontsIn = true; show(i); } };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(startSR); setTimeout(startSR, 1500);
   let i = 0;
   function show(n) {
     i = (n + deck.length) % deck.length; const s = deck[i];
     document.getElementById('move').textContent = "↳ " + s.move;
     paint(document.getElementById('headline'), s);
     document.getElementById('sub').textContent = s.sub;
+    const two = [document.getElementById('headline'), document.getElementById('sub')];
+    two.forEach(e => { e.style.visibility = fontsIn ? '' : 'hidden'; }); if (fontsIn) SR(two);
     document.getElementById('source').textContent = "Source: " + s.source;
     document.getElementById('count').textContent = (i + 1) + " / " + deck.length;
   }
