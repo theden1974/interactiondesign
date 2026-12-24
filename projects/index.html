@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects · Dennis Jansen</title>
+<meta name="description" content="Four projects on one principle: find the problem first, so the product is not the wrong one.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://interactiondesign.nl/projects/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,800;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #0f0f0f; --fg: #ECECEC; --muted: #9B9B9B; --line: #3A3A3A; --turn: #FF6A00; --kicker: #FFAD66; color-scheme: dark;
+    --s-1: clamp(0.8rem, 0.76rem + 0.2vw, 0.9rem); --s0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); --s1: clamp(1.25rem, 1.19rem + 0.31vw, 1.5rem); --s3: clamp(1.95rem, 1.6rem + 1.2vw, 2.6rem); }
+  html { background: var(--bg); color: var(--fg); }
+  body { font-family: "Libre Franklin", system-ui, sans-serif; font-weight: 300; font-size: var(--s0); line-height: 1.55; overflow-wrap: anywhere; }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem) 6rem; }
+  a { color: var(--fg); }
+  .label { font-size: var(--s-1); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } .label.k { color: var(--kicker); }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.618rem 0; } .bar nav { display: flex; gap: 1.618rem; } .bar a { text-decoration: none; }
+  .bar a.logo, a.logo { display: inline-block; background: #FF6A00; color: #fff; font: italic 900 1.3rem/1 "Libre Franklin", system-ui, sans-serif; letter-spacing: -0.02em; padding: .28em .55em .38em; text-decoration: none; white-space: nowrap; text-transform: none; margin: 0; }
+  h1 { font-weight: 900; font-size: var(--s3); line-height: 1.1; letter-spacing: -.02em; margin: clamp(2rem, 8vh, 5rem) 0 1.2rem; max-width: 22ch; } h1 .turn { color: var(--turn); }
+  .lead { font-size: var(--s1); color: var(--muted); max-width: 44ch; }
+  .grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 3rem; }
+  article { border-top: 1px solid var(--line); padding: 1.6rem 0 2.4rem; scroll-margin-top: 1rem; }
+  article:target { border-top-color: var(--turn); }
+  h2 { font-weight: 800; font-size: var(--s1); text-transform: uppercase; margin: .3rem 0 .6rem; }
+  .desire { font-size: var(--s1); line-height: 1.3; font-weight: 400; max-width: 24ch; }
+  dl { margin-top: 1.2rem; } dt { font-size: var(--s-1); letter-spacing: .08em; text-transform: uppercase; color: var(--kicker); margin-top: 1rem; } dd { color: var(--muted); max-width: 46ch; }
+  .draft { margin-top: 3rem; color: var(--muted); font-size: var(--s-1); }
+  @media (max-width: 720px) { .bar { flex-direction: column; align-items: flex-start; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="bar">
+  <a class="logo" href="/">dennis jansen</a>
+  <nav class="label" aria-label="Site"><a href="/">Observations</a><a href="/setup/">How I work</a></nav>
+</header>
+<p class="label k">Projects</p>
+<h1>Four projects, one principle: <span class="turn">the problem first.</span></h1>
+<p class="lead">I find the real problem before you build the wrong solution. I do the same with my own work. Each project below started with its problem, so the product is not the wrong one.</p>
+<div class="grid">
+<article id="lens">
+  <p class="label k">for your own AI</p>
+  <h2>UX lens</h2>
+  <p class="desire">What comes out of your AI is something you can build on.</p>
+  <dl><dt>The problem first</dt><dd>AI reasons well, and it reasons on what was written down. Without a view from the field you get drift: you are productive and nothing comes out.</dd><dt>What it became</dt><dd>My patterns from the field as a text. You connect it to your own AI, and it reads your plan, site or paper with it. Nothing from your chat is sent to me.</dd><dt>Where it stands</dt><dd>Live. The first sessions are free. <a href="https://proofbridge.nl/mcp/?from=interactiondesign">Connect the lens</a></dd></dl>
+</article><article id="zonata">
+  <p class="label k">leeratelier</p>
+  <h2>Zonata</h2>
+  <p class="desire">Freedom of education. Freedom to learn. Freedom of curiosity.</p>
+  <dl><dt>The problem first</dt><dd>I am not selling a grammar or word app. Practice apps count starts and scores. They do not show what a learner understands or wants to know.</dd><dt>What it became</dt><dd>A learning studio. The learner makes their own round, there are no points and no praise, and the app says what it does not know.</dd><dt>Where it stands</dt><dd>In test with its first learners.</dd></dl>
+</article><article id="recorder">
+  <p class="label k">second brain</p>
+  <h2>Recorder</h2>
+  <p class="desire">Reasoning that stands on what actually happened.</p>
+  <dl><dt>The problem first</dt><dd>AI can reason and is highly intelligent, now and later. Hang that capacity on the wrong theory or data and you build the wrong thing, or you get something that sounds good enough and misses completely.</dd><dt>What it became</dt><dd>A recorder that keeps what was said and done as raw first, and reads patterns from it second. It is where the lens comes from.</dd><dt>Where it stands</dt><dd>Runs on my own machine, every working day. <a href="/setup/">How I work</a></dd></dl>
+</article><article id="agent">
+  <p class="label k">knowledge with a wallet</p>
+  <h2>Agent</h2>
+  <p class="desire">Knowledge that can trade when I am not in the room.</p>
+  <dl><dt>The problem first</dt><dd>Agents can find each other and pay each other. They cannot yet tell what knowledge is worth, or trade it.</dd><dt>What it became</dt><dd>My own agent. It holds my knowledge, has its own wallet, and is built to barter knowledge with other agents.</dd><dt>Where it stands</dt><dd>In trial on my own machine. The wallet takes in; it does not spend. <a href="https://proofbridge.nl/agents/">For AI agents</a></dd></dl>
+</article>
+</div>
+<p class="draft">Draft of 2026-12-24. Not in search.</p>
+</div>
+</body>
+</html>

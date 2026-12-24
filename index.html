@@ -95,6 +95,16 @@
   .label.k { color: var(--kicker); }
   /* one font family and the logo (his 2026-12-02): Libre Franklin throughout; the logo in Libre Franklin Black Italic, lowercase, white on the orange bar */
   .bar a.logo, a.logo { display: inline-block; background: #FF6A00; color: #fff; font: italic 900 1.3rem/1 "Libre Franklin", system-ui, sans-serif; letter-spacing: -0.02em; padding: .28em .55em .38em; text-decoration: none; white-space: nowrap; text-transform: none; margin: 0; }
+  /* projects menu (draft 2026-12-24): where the proofbridge link stood; no script needed to open it */
+  .pm { position: relative; } .pm summary { cursor: pointer; list-style: none; color: var(--fg); } .pm summary::-webkit-details-marker { display: none; }
+  .pm summary::after { content: " \25BE"; color: var(--turn); } .pm[open] summary::after { content: " \25B4"; }
+  .pm-list { position: absolute; right: 0; top: calc(100% + .6rem); z-index: 20; width: min(22rem, calc(100vw - 2rem)); background: var(--bg); border: 1px solid var(--line); border-radius: .5rem; padding: .3rem 0; }
+  .pm-list a { display: block; padding: .7rem 1rem; border-top: 1px solid var(--line); } .pm-list a:first-child { border-top: 0; }
+  .pm-list a:hover, .pm-list a:focus-visible { background: #1a1a1a; }
+  .pm-list b { display: block; font-weight: 500; color: var(--fg); } .pm-list span { display: block; margin-top: .2rem; text-transform: none; letter-spacing: 0; color: var(--muted); line-height: 1.35; }
+  .pm-all b { color: var(--kicker); }
+  .pm-list span, .pm-list b { white-space: normal; }
+  @media (max-width: 720px) { .bar nav { position: relative; } .pm { position: static; } .pm-list { right: auto; left: 0; } }
 </style>
 </head>
 <body>
@@ -102,7 +112,7 @@
 
 <header class="bar">
   <a class="logo" href="/">dennis jansen</a>
-  <nav class="label" aria-label="Site"><a href="/setup/">How I work</a><a href="https://proofbridge.nl/">proofbridge ↗</a></nav>
+  <nav class="label" aria-label="Site"><a href="/setup/">How I work</a><details class="pm"><summary>Projects</summary><div class="pm-list" role="list"><a role="listitem" href="https://proofbridge.nl/mcp/?from=interactiondesign"><b>UX lens ↗</b><span>What comes out of your AI is something you can build on.</span></a><a role="listitem" href="/projects/#zonata"><b>Zonata</b><span>Freedom of education. Freedom to learn. Freedom of curiosity.</span></a><a role="listitem" href="/projects/#recorder"><b>Recorder</b><span>Reasoning that stands on what actually happened.</span></a><a role="listitem" href="/projects/#agent"><b>Agent</b><span>Knowledge that can trade when I am not in the room.</span></a><a role="listitem" class="pm-all" href="/projects/"><b>All projects</b><span>One principle: the problem first.</span></a></div></details></nav>
 </header>
 
 <section class="intro" aria-labelledby="h1">
@@ -376,5 +386,7 @@
     S.disabled = false; };
 })();
 </script>
+<script>/* projects menu closes on a click outside it and on Escape */
+(function(){var d=document.querySelector('.pm');if(!d)return;document.addEventListener('click',function(e){if(!d.contains(e.target))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape')d.open=false});})();</script>
 </body>
 </html>
