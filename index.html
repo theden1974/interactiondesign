@@ -355,13 +355,17 @@
             if (/^\s+$/.test(part)) { if (rows.length) rows[rows.length - 1].push(span('c sp', ' ')); return; }
             range.setStart(c, from); range.setEnd(c, pos); const y = Math.round(range.getBoundingClientRect().top);
             if (top === null || Math.abs(y - top) > 2) { rows.push([]); top = y; }
-            const w = span('w' + (turn ? ' t' : '')); [...part].forEach(ch => w.append(span('c', ch)));
+            const w = span('w' + (turn ? ' t' : '')); let at = from;
+            [...part].forEach(ch => { const g = span('c', ch); range.setStart(c, at); range.setEnd(c, at += ch.length); g._x = range.getBoundingClientRect().left; w.append(g); });
             rows[rows.length - 1].push(w); words.push(w);
           });
         });
       })(el, false);
       const lines = rows.map(r => { while (r.length && r[r.length - 1].classList.contains('sp')) r.pop(); const ln = span('ln'); ln.append(...r); vis.append(ln); return ln; });
       el.textContent = ''; el.append(span('sr-text', full), vis); el.classList.add('pr');
+      // every letter back on the exact spot it has in the plain text (the browser kerns plain text; split letters lose that), so nothing shifts when the plain text returns
+      lines.forEach(ln => { const gs = [...ln.querySelectorAll('.c:not(.sp)')], now = gs.map(g => g.getBoundingClientRect().left); let done = 0;
+        gs.forEach((g, k) => { const shift = (g._x - gs[0]._x) - (now[k] - now[0]); if (Math.abs(shift - done) > 0.01) g.style.marginLeft = (shift - done) + 'px'; done = shift; }); });
       return { vis, lines, words };
     }
 
